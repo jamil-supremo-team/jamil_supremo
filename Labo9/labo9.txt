@@ -1,0 +1,123 @@
+
+Laboratorio Numero 9 
+
+
+EJERCICIO 1: SUSTRACCIÓN DE FONDO EN VIDEO - MOG2 vs KNN (ejercicio1.py)
+
+Descripción:
+Procesa un video pregrabado para eliminar el fondo y aislar los objetos en
+movimiento, comparando en tiempo real dos algoritmos distintos (MOG2 y KNN).
+Además, guarda un nuevo video con el resultado limpio sin fondo.
+
+Cómo usar:
+1. Asegúrate de tener el archivo "bouncing.mp4.mp4" en la misma carpeta.
+2. Ejecuta el comando: python ejercicio1.py
+3. Se abrirá una ventana dividida mostrando la máscara MOG2 a la izquierda
+   y KNN a la derecha, mientras se genera el archivo "bouncing_sin_fondo.mp4".
+4. Presiona la tecla 'q' para detener el video y guardar el archivo.
+
+EJERCICIO 2: DETECCIÓN EN CÁMARA EN VIVO Y ZONA CENTRAL (ejercicio2.py)
+
+Descripción:
+Captura video en tiempo real desde una cámara web, elimina el fondo usando
+MOG2 con filtros morfológicos (apertura y cierre para limpiar ruido) y
+detecta si un objeto en movimiento cruza el punto central de la pantalla.
+
+Cómo usar:
+1. Conecta la cámara web y verifica su índice en el código (cv2.VideoCapture(1);
+   cámbialo a 0 si usas la cámara integrada de una laptop).
+2. Ejecuta el comando: python ejercicio2.py
+3. Mueve un objeto frente a la cámara; cuando su cuadro verde pase por el
+   punto azul del centro, aparecerá el mensaje "Objeto detectado".
+4. Presiona la tecla 'q' para salir.
+
+EJERCICIO 3: DETECCIÓN DE CONTORNOS EN MOVIMIENTO (ejercicio3.py)
+
+Descripción:
+Aplica sustracción de fondo (MOG2) sobre un video para encontrar los bordes
+de los objetos en movimiento y dibujarlos con líneas verdes sobre la imagen
+original, descartando partículas pequeñas de ruido.
+
+Cómo usar:
+1. Asegúrate de tener el archivo "bouncing.mp4.mp4" en la misma carpeta.
+2. Ejecuta el comando: python ejercicio3.py
+3. Se reproducirá el video mostrando los contornos verdes alrededor de cada
+   objeto en movimiento.
+4. Presiona la tecla 'q' para cerrar la ventana.
+
+EJERCICIO 4: DETECCIÓN Y CONTEO DE MONEDAS (ejercicio4.py)
+
+Descripción:
+Detecta, numera y cuenta las monedas presentes en una fotografía estática
+utilizando escala de grises, desenfoque gaussiano y la Transformada de Hough
+para círculos.
+
+Cómo usar:
+1. Asegúrate de tener la imagen "monedas.jpg" en la misma carpeta.
+2. Ejecuta el comando: python ejercicio4.py
+3. Se abrirá una ventana mostrando cada moneda encerrada en un círculo verde
+   con su número en el centro y el conteo total en pantalla y consola.
+4. Presiona cualquier tecla para cerrar la ventana.
+
+
+EJERCICIO 5: ROBOT SEGUIDOR DE OBJETOS EN MOVIMIENTO (ejercicio5.py / ejercicio5.c)
+
+
+Descripción:
+Sistema combinado donde la PC detecta el objeto en movimiento más grande con
+la cámara y envía comandos por puerto serial (UART a 9600 baudios) a la placa
+Tiva C para controlar la dirección de los motores del robot.
+
+Cómo usar:
+1. Carga el código "ejercicio5.c" en la placa Tiva C.
+2. Conecta los motores a los pines PB0, PB1, PB2 y PB3.
+3. En "ejercicio5.py", ajusta el puerto serial (ej. '/dev/ttyACM0' en Linux
+   o 'COM3' en Windows) y el índice de la cámara (cv2.VideoCapture(1)).
+4. Ejecuta: python ejercicio5.py
+5. El robot girará a la izquierda ('L'), derecha ('R') o avanzará ('F')
+   manteniendo el objeto dentro de las líneas azules centrales. Presiona 'q'
+   para enviar parada ('S') y salir.
+
+
+EJERCICIO 6: LÓGICA DE BÚSQUEDA AUTÓNOMA (ejercicio6.py)
+
+
+Descripción:
+Archivo de documentación conceptual que define la estrategia para que el
+robot busque objetivos cuando no detecta nada en pantalla: gira sobre su
+propio eje en pasos cortos con pausas de 1 segundo para evitar desenfoque en
+la cámara y cambia automáticamente a modo seguimiento al detectar un objeto.
+
+
+
+EJERCICIO 7: ROBOT SEGUIDOR CON BÚSQUEDA, VELOCIDAD PWM Y ALERTA (ejercicio7.py / ejercicio7.c)
+
+Descripción:
+Evolución del Ejercicio 5 que incorpora control de velocidad por PWM (pines
+PB6 y PB7) y reacciones automáticas según el número de objetos detectados:
+- 0 objetos ('T'): Gira lentamente sobre su eje (35% velocidad) buscando.
+- 1 objeto ('L', 'R', 'F'): Lo sigue a velocidad media-alta (70%-80%).
+- 2 o más objetos ('M'): Detiene los motores y hace parpadear los LEDs de
+  la placa (PF1 y PF2) como señal de alerta.
+
+Cómo usar:
+1. Carga el código "ejercicio7.c" en la placa Tiva C.
+2. Verifica el puerto serial y el índice de cámara (cv2.VideoCapture(0)) en
+   "ejercicio7.py".
+3. Ejecuta: python ejercicio7.py
+4. Presiona la tecla 'q' para detener el robot ('S') y cerrar el programa.
+
+EJERCICIO 8: DETECCIÓN DE FIGURAS GEOMÉTRICAS Y COLORES (ejercicio8.py)
+
+Descripción:
+Analiza una imagen estática para clasificar cada figura geométrica según su
+número de vértices (triángulo, cuadrado, rectángulo, pentágono, hexágono o
+círculo) e identificar su color predominante en el espacio de color HSV.
+
+Cómo usar:
+1. Asegúrate de tener la imagen "figuras.png" en la misma carpeta.
+2. Ejecuta el comando: python ejercicio8.py
+3. Se abrirán dos ventanas: la imagen original y un lienzo blanco con los
+   contornos verdes y la etiqueta "Figura - Color" sobre cada elemento.
+4. Presiona cualquier tecla para cerrar las ventanas.
+========================================================================
